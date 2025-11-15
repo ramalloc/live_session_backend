@@ -1,0 +1,16 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model live_sessions {
+  id        Int      @id @default(autoincrement())
+  type      String
+  unique_id String   @unique
+  userurl   String
+}
+
